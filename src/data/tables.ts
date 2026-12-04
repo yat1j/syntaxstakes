@@ -1,0 +1,93 @@
+import { CasinoTable } from '../types/domain';
+
+export const INITIAL_TABLES: CasinoTable[] = [
+  {
+    id: 'tbl-roulette-01',
+    slug: 'crimson-wheel',
+    name: 'The Crimson Wheel',
+    gameType: 'roulette',
+    subtitle: 'European Single-Zero Roulette',
+    description:
+      'Brushed brass frets and deep oxblood felt. Back Red, Black, Odd, or Even with clean 1:1 payouts on virtual chips.',
+    rules: [
+      'Single-zero wheel (0 through 36). Zero settles in favor of the House on even-money wagers.',
+      'Red / Black and Odd / Even wagers pay 1:1 (stake + equal profit returned).',
+      'Minimum wager 10 chips; table ceiling 500 chips per spin.',
+    ],
+    status: 'OPEN',
+    occupancy: 5,
+    capacity: 8,
+    minBet: 10,
+    maxBet: 500,
+    playable: true,
+    tag: 'Playable Live',
+    route: '/games/roulette',
+  },
+  {
+    id: 'tbl-blackjack-01',
+    slug: 'velvet-21',
+    name: 'Velvet 21',
+    gameType: 'blackjack',
+    subtitle: 'Classic House Blackjack',
+    description:
+      'Intimate seven-seat parlour where discipline beats bravado. Dealer stands on 17; natural blackjacks pay 3:2.',
+    rules: [
+      'Hit or Stand against the House dealer using a freshly shuffled 52-card deck.',
+      'Dealer draws to 16 and stands on all 17s.',
+      'Natural 21 on initial deal pays 3:2. Pushes return your wager.',
+    ],
+    status: 'OPEN',
+    occupancy: 4,
+    capacity: 7,
+    minBet: 25,
+    maxBet: 500,
+    playable: true,
+    tag: 'Playable Live',
+    route: '/games/blackjack',
+  },
+  {
+    id: 'tbl-poker-01',
+    slug: 'velvet-holdem',
+    name: 'The Velvet Hold’em Lounge',
+    gameType: 'poker',
+    subtitle: 'No-Limit Campus Hold’em (Coming Soon)',
+    description:
+      'High-tension table talk reserved for festival finals. Currently at capacity while tournament seating clears.',
+    rules: [
+      'Six-max No-Limit Hold’em format using virtual festival chips only.',
+      'Table currently full — queued players will be seated in the next round.',
+      'Interactive multiplayer dealing is scheduled for a future festival drop.',
+    ],
+    status: 'FULL',
+    occupancy: 6,
+    capacity: 6,
+    minBet: 50,
+    maxBet: 1000,
+    playable: false,
+    tag: 'Table Full · Coming Soon',
+    route: '/games/poker',
+  },
+  {
+    id: 'tbl-baccarat-01',
+    slug: 'midnight-salon',
+    name: 'Midnight Salon',
+    gameType: 'baccarat',
+    subtitle: 'Late-Hour Punto Banco (Closed)',
+    description:
+      'Velvet-curtained high-limit room opening for the midnight fest spotlight. Doors remain latched until host call.',
+    rules: [
+      'Opens during the final fest bracket.',
+      'Play-money virtual stakes only; zero real-world wagering.',
+      'Requires an active House guest pass.',
+    ],
+    status: 'CLOSED',
+    occupancy: 0,
+    capacity: 6,
+    minBet: 100,
+    maxBet: 1500,
+    playable: false,
+    tag: 'Closed · Opens 22:00',
+    route: '/games/baccarat',
+  },
+];
+

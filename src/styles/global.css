@@ -1,0 +1,395 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition:
+    background-color var(--era-transition),
+    color 350ms ease;
+}
+
+.app-root {
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, var(--accent-violet-glow), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 85% 10%, rgba(201, 164, 92, 0.08), transparent 55%);
+  transition:
+    background-color var(--era-transition),
+    background-image var(--era-transition);
+}
+
+/* 1999 retro CRT scanline overlay (restrained) */
+[data-era='1999'] .app-root {
+  background-image:
+    repeating-linear-gradient(0deg,
+      rgba(255, 255, 255, 0.024) 0px,
+      rgba(255, 255, 255, 0.024) 1px,
+      transparent 1px,
+      transparent 3px),
+    radial-gradient(circle at 50% 25%, rgba(102, 45, 145, 0.25), transparent 68%);
+}
+
+[data-era='2010'] .app-root {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(124, 42, 232, 0.34), transparent 65%),
+    radial-gradient(circle at 80% 20%, rgba(243, 204, 115, 0.14), transparent 45%);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  margin: 0;
+  font-weight: 600;
+}
+
+[data-era='1999'] .font-display {
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.25rem);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--brass);
+  display: inline-block;
+}
+
+/* Shared Editorial / Era-Adaptive Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: var(--radius-control);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 180ms ease,
+    box-shadow 200ms ease,
+    border-radius var(--era-transition);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--cta-bg);
+  color: var(--ivory);
+  border-color: var(--cta-border);
+  box-shadow: var(--cta-shadow);
+}
+
+[data-era='1999'] .btn-primary {
+  color: #160c20;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.09);
+}
+
+.btn-brass {
+  background: rgba(201, 164, 92, 0.13);
+  color: var(--gold-sheen);
+  border-color: var(--border-strong);
+}
+
+.btn-brass:hover:not(:disabled) {
+  background: rgba(201, 164, 92, 0.24);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ivory);
+  border-color: var(--border-subtle);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Era-Adaptive Card Surface */
+.editorial-card {
+  background: linear-gradient(165deg, rgba(35, 22, 48, 0.88), rgba(14, 9, 20, 0.94));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--era-transition),
+    border-radius var(--era-transition),
+    box-shadow var(--era-transition),
+    background var(--era-transition);
+}
+
+[data-era='1999'] .editorial-card {
+  background: #170f21;
+  border: 2px outset #7b6b8d;
+}
+
+[data-era='2010'] .editorial-card {
+  background: linear-gradient(180deg, rgba(53, 28, 97, 0.88) 0%, rgba(25, 11, 49, 0.95) 100%);
+  border: 1px solid rgba(243, 204, 115, 0.35);
+}
+
+.editorial-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+/* Status Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+
+.status-pill--open {
+  color: #6bd49f;
+  background: rgba(69, 163, 117, 0.14);
+}
+
+.status-pill--full {
+  color: #f0b35e;
+  background: rgba(214, 152, 66, 0.15);
+}
+
+.status-pill--closed {
+  color: #e37979;
+  background: rgba(194, 75, 75, 0.15);
+}
+
+/* Animations */
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes meterShake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-6px);
+  }
+
+  45% {
+    transform: translateX(6px);
+  }
+
+  70% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes moodPop {
+  0% {
+    transform: scale(0.9) rotate(-3deg);
+  }
+
+  55% {
+    transform: scale(1.06) rotate(2deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes takeoverShake {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(-4px, 2px) rotate(-1.2deg);
+  }
+
+  45% {
+    transform: translate(5px, -3px) rotate(1.4deg);
+  }
+
+  70% {
+    transform: translate(-3px, 3px) rotate(-0.8deg);
+  }
+}
+
+/* Drop 6 Hostile Takeover Visual Destruction Classes (purely visual, never mutate data) */
+.takeover-breaking .tk-target-1 {
+  animation: takeoverShake 0.45s ease-in-out infinite;
+  filter: hue-rotate(35deg) contrast(1.25);
+}
+
+.takeover-breaking .tk-target-2 {
+  transform: rotate(-1.5deg) translateY(6px);
+  transition: transform 1.4s ease;
+  border-color: var(--boss-crimson) !important;
+}
+
+.takeover-breaking .tk-target-3 {
+  transform: rotate(1.8deg) translateX(-8px);
+  transition: transform 1.8s ease;
+}
+
+.takeover-breaking .tk-target-4 {
+  transform: skewX(-2deg) translateY(10px);
+  transition: transform 2s ease;
+}
+
+.takeover-taken .tk-target-1 {
+  transform: rotate(-2.5deg) translateY(8px);
+  border-color: rgba(185, 28, 44, 0.7) !important;
+  transition: transform 600ms ease;
+}
+
+.takeover-taken .tk-target-2 {
+  transform: rotate(2.2deg) translateY(14px);
+  transition: transform 700ms ease;
+}
+
+.takeover-taken .tk-target-3 {
+  transform: rotate(-1.6deg) translateX(10px);
+  transition: transform 700ms ease;
+}
+
+.takeover-taken .tk-target-4 {
+  transform: rotate(1.8deg) translateY(12px);
+  transition: transform 700ms ease;
+}
+
+.takeover-restoring .tk-target-1,
+.takeover-restoring .tk-target-2,
+.takeover-restoring .tk-target-3,
+.takeover-restoring .tk-target-4 {
+  transform: none;
+  filter: none;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 700ms ease;
+}
+
+.animate-fade-up {
+  animation: subtleFadeUp 340ms ease both;
+}
+
+.animate-shake {
+  animation: meterShake 380ms ease;
+}
+
+.animate-mood-pop {
+  animation: moodPop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-shell-main {
+  padding-bottom: 6.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

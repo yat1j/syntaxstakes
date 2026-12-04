@@ -1,0 +1,147 @@
+:root {
+  /* Shared typography families */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Default (2077 / NOW) tokens */
+  --bg-obsidian: #08050c;
+  --bg-charcoal: #110919;
+  --bg-espresso: #1a0e26;
+  --bg-surface: #1e112b;
+  --bg-elevated: #281739;
+
+  --accent-primary: #8f1d2c;
+  --accent-primary-hover: #b8273a;
+  --accent-violet: #6d28d9;
+  --accent-violet-glow: rgba(139, 92, 246, 0.35);
+  --accent-felt: #142b21;
+
+  --brass: #c9a45c;
+  --gold-muted: #e2c27d;
+  --gold-sheen: #f3dfb0;
+  --ivory: #f5eee0;
+  --stone: #b8adc4;
+  --stone-dim: #7f738d;
+
+  /* Status tokens */
+  --status-open: #45a375;
+  --status-full: #d69842;
+  --status-closed: #c24b4b;
+
+  /* Rival Brand — The Boss / King of Diamonds */
+  --boss-crimson: #b91c2c;
+  --boss-crimson-deep: #2b090e;
+  --boss-gold: #e4b857;
+  --boss-silver: #d4dce8;
+
+  /* Borders & Surfaces */
+  --border-subtle: rgba(201, 164, 92, 0.2);
+  --border-strong: rgba(226, 194, 125, 0.45);
+  --focus-ring: #e2c27d;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.55);
+  --cta-bg: linear-gradient(135deg, #8f1d2c, #591243);
+  --cta-border: rgba(226, 194, 125, 0.55);
+  --cta-shadow: 0 10px 28px rgba(109, 40, 217, 0.38);
+
+  --era-transition: 650ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-nav: 40;
+  --z-mascot: 45;
+  --z-modal: 60;
+  --z-takeover: 80;
+  --z-bouncer: 90;
+  --z-toast: 100;
+}
+
+/* 1999 ERA — Early Browser / Pixel / Beveled Win95–98 Chrome */
+[data-era='1999'] {
+  --bg-obsidian: #0a060e;
+  --bg-charcoal: #130b1a;
+  --bg-espresso: #1c1026;
+  --bg-surface: #1e1526;
+  --bg-elevated: #2a2034;
+
+  --accent-primary: #662d91;
+  --accent-primary-hover: #7c3aed;
+  --accent-violet: #662d91;
+  --accent-violet-glow: rgba(160, 110, 210, 0.18);
+
+  --brass: #c9a75a;
+  --gold-muted: #ebd089;
+  --gold-sheen: #fff0bf;
+  --ivory: #f4ebd2;
+  --stone: #c7bed0;
+  --stone-dim: #958aa1;
+
+  --border-subtle: #5a4e68;
+  --border-strong: #d5c8b0;
+  --radius-control: 0px;
+  --radius-card: 2px;
+  --shadow-card: 4px 4px 0px #000000;
+  --cta-bg: #c0b8c8;
+  --cta-border: #ffffff;
+  --cta-shadow: inset -2px -2px 0 #554c61, inset 2px 2px 0 #ffffff, 3px 3px 0 #000000;
+}
+
+/* 2010 ERA — Glossy Web 2.0 Violet & Gold */
+[data-era='2010'] {
+  --bg-obsidian: #110722;
+  --bg-charcoal: #1b0c35;
+  --bg-espresso: #251247;
+  --bg-surface: #271549;
+  --bg-elevated: #321b5c;
+
+  --accent-primary: #7c2ae8;
+  --accent-primary-hover: #9248f5;
+  --accent-violet: #7c2ae8;
+  --accent-violet-glow: rgba(146, 72, 245, 0.45);
+
+  --brass: #d9ad52;
+  --gold-muted: #f3cc73;
+  --gold-sheen: #ffe7ad;
+  --ivory: #faf4e6;
+  --stone: #cbbce0;
+  --stone-dim: #907fad;
+
+  --border-subtle: rgba(243, 204, 115, 0.28);
+  --border-strong: rgba(243, 204, 115, 0.6);
+  --radius-control: 999px;
+  --radius-card: 16px;
+  --shadow-card: 0 14px 34px rgba(10, 3, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --cta-bg: linear-gradient(180deg, #9b4dff 0%, #6b1ec9 52%, #5214a3 100%);
+  --cta-border: #f3cc73;
+  --cta-shadow: 0 10px 26px rgba(124, 42, 232, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* 2077 / NOW ERA — Cinematic Future Casino */
+[data-era='2077'] {
+  --bg-obsidian: #08050c;
+  --bg-charcoal: #110919;
+  --bg-espresso: #1a0e26;
+  --bg-surface: #1e112b;
+  --bg-elevated: #281739;
+
+  --accent-primary: #931d2d;
+  --accent-primary-hover: #bd283c;
+  --accent-violet: #7432e0;
+  --accent-violet-glow: rgba(139, 92, 246, 0.36);
+
+  --brass: #c9a45c;
+  --gold-muted: #e2c27d;
+  --gold-sheen: #f7e6bd;
+  --ivory: #f5eee0;
+  --stone: #b8adc4;
+  --stone-dim: #7f738d;
+
+  --border-subtle: rgba(201, 164, 92, 0.22);
+  --border-strong: rgba(226, 194, 125, 0.48);
+  --radius-control: 4px;
+  --radius-card: 10px;
+  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.62);
+  --cta-bg: linear-gradient(135deg, #931d2d 0%, #631645 100%);
+  --cta-border: rgba(226, 194, 125, 0.55);
+  --cta-shadow: 0 12px 30px rgba(147, 29, 45, 0.48);
+}
